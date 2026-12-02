@@ -1,0 +1,1 @@
+{"mcpServers":{"fabric-library":{"args":["mcp/fabric-server.js"],"command":"node","description":"Local fabric library MCP server. Serves fabric entries (feel words, story sentence, care line, markup tier) so Kiro sessions and the listing generator ground copy in the same data the app uses.","env":{}}}}

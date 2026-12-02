@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deadstock — Dead stock, back to life</title>
+<meta name="description" content="Deadstock is a deadstock revival studio for small fashion brands. Turn dead inventory into sellable listings, bundle the slow movers, and track recovered revenue.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="fog fog-a"></div>
+<div class="fog fog-b"></div>
+
+<header class="site-header">
+  <div class="wordmark">
+    <div class="wordmark-title">DEADSTOCK</div>
+    <div class="wordmark-sub">Dead stock, back to life.</div>
+  </div>
+  <div class="header-note">A revival studio for small fashion brands</div>
+</header>
+
+<section class="stats" id="stats" aria-label="Graveyard figures"></section>
+
+<nav class="tabs" role="tablist" aria-label="Views">
+  <button class="tab active" data-view="dashboard" role="tab" aria-selected="true">Dashboard</button>
+  <button class="tab" data-view="graveyard" role="tab" aria-selected="false">The Graveyard</button>
+  <button class="tab" data-view="bundles" role="tab" aria-selected="false">Bundles</button>
+  <button class="tab" data-view="about" role="tab" aria-selected="false">About</button>
+</nav>
+
+<main>
+  <!-- Dashboard -->
+  <section class="view active" id="view-dashboard">
+    <h1>The groundskeeper's report</h1>
+    <p class="lede">Everything buried here still has value. Resurrect it before it rots.</p>
+    <div class="kpi-grid" id="kpi-grid"></div>
+    <h2>Age of the dead</h2>
+    <div id="age-buckets"></div>
+    <h2>Recently risen</h2>
+    <div id="recent-risen"></div>
+  </section>
+
+  <!-- Graveyard -->
+  <section class="view" id="view-graveyard">
+    <h1>The Graveyard</h1>
+    <p class="lede">Every unsold garment, resting in peace — until you raise it.</p>
+    <div class="toolbar">
+      <label>Show
+        <select id="filter-status">
+          <option value="ALL">All</option>
+          <option value="DEAD">Dead</option>
+          <option value="LISTED">Listed</option>
+          <option value="RESURRECTED">Resurrected</option>
+        </select>
+      </label>
+      <label>Sort by
+        <select id="sort-by">
+          <option value="age">Oldest first</option>
+          <option value="value">Highest value</option>
+          <option value="name">Name</option>
+        </select>
+      </label>
+      <button class="btn ghost" id="btn-add">+ Bury a new item</button>
+    </div>
+    <form id="add-form" class="add-form" hidden>
+      <h3>Bury a new item</h3>
+      <div class="form-grid">
+        <label>Name <input id="f-name" type="text" placeholder="e.g. Wool Overshirt" required></label>
+        <label>Fabric <input id="f-fabric" type="text" list="fabric-list" placeholder="e.g. wool" required></label>
+        <datalist id="fabric-list"></datalist>
+        <label>Composition <input id="f-composition" type="text" placeholder="e.g. 100% sheep wool"></label>
+        <label>Weight <input id="f-weight" type="text" placeholder="e.g. 340 g/m²"></label>
+        <label>Cost <input id="f-cost" type="number" min="1" step="1" placeholder="e.g. 240" required></label>
+        <label>Age (days) <input id="f-age" type="number" min="0" step="1" placeholder="e.g. 180" required></label>
+        <label>Size
+          <select id="f-size"><option>XS</option><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+        </label>
+      </div>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <div class="form-actions">
+        <button type="submit" class="btn ember">Bury it</button>
+        <button type="button" class="btn ghost" id="btn-cancel-add">Cancel</button>
+      </div>
+    </form>
+    <div class="tomb-grid" id="tomb-grid"></div>
+    <p class="empty" id="graveyard-empty" hidden>All quiet. Nothing buried here.</p>
+  </section>
+
+  <!-- Bundles -->
+  <section class="view" id="view-bundles">
+    <h1>Bundle the Dead</h1>
+    <p class="lede">Slow movers sell better together. The engine pairs them by size, by outfit, by fabric story — 10% off the pair.</p>
+    <div id="bundle-suggestions"></div>
+    <h2>Accepted bundles</h2>
+    <div id="bundle-accepted"></div>
+  </section>
+
+  <!-- About -->
+  <section class="view" id="view-about">
+    <h1>About Deadstock</h1>
+    <p class="lede">Fashion brands sit on billions of dollars of dead stock. Deadstock is the shovel.</p>
+    <div class="about-body">
+      <h2>How it works</h2>
+      <ol>
+        <li><strong>Bury it.</strong> Log a dead item: name, fabric, composition, cost, age.</li>
+        <li><strong>Resurrect it.</strong> The engine writes a listing — title, story, suggested price — from the fabric library and the pricing rule. No invented fabric facts, ever.</li>
+        <li><strong>Bundle it.</strong> Slow movers get paired into outfits and bundles at 10% off.</li>
+        <li><strong>Count it.</strong> When a listing sells, the revenue is recovered and the tombstone rises.</li>
+      </ol>
+      <h2>How Kiro was used</h2>
+      <p>Deadstock was built with Kiro using spec-driven development: requirements, design, and tasks live in <code>.kiro/specs/deadstock/</code>; product, structure, and tech steering in <code>.kiro/steering/</code>; agent hooks generate and validate listings; a fabric-library MCP server (<code>mcp/fabric-server.js</code>) grounds all listing copy in verified fabric data.</p>
+      <h2>Your data</h2>
+      <p>Everything is stored in your browser (localStorage). Nothing leaves your device. Export or reset below.</p>
+      <div class="form-actions">
+        <button class="btn ghost" id="btn-export">Export JSON</button>
+        <button class="btn ghost" id="btn-import">Import JSON</button>
+        <input type="file" id="import-file" accept="application/json" hidden>
+        <button class="btn ghost danger" id="btn-reset">Reset to seed data</button>
+      </div>
+      <p class="fineprint">Deadstock v1 — built for Kiroween 2026 (Costume Contest). MIT licensed. Sample inventory is anonymized menswear deadstock.</p>
+    </div>
+  </section>
+</main>
+
+<!-- Resurrect modal -->
+<div class="modal-backdrop" id="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <h2 id="modal-title">Resurrect this piece</h2>
+    <p class="modal-sub" id="modal-sub"></p>
+    <label>Listing title <input id="m-title" type="text"></label>
+    <label>Story <textarea id="m-story" rows="4"></textarea></label>
+    <label>Suggested price <input id="m-price" type="number" min="1" step="1"></label>
+    <p class="form-error" id="modal-error" role="alert" hidden></p>
+    <p class="modal-note" id="modal-note"></p>
+    <div class="form-actions">
+      <button class="btn ember" id="btn-confirm-resurrect">List it</button>
+      <button class="btn ghost" id="btn-cancel-resurrect">Not yet</button>
+    </div>
+  </div>
+</div>
+
+<!-- Mark sold modal -->
+<div class="modal-backdrop" id="sold-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="sold-title">
+    <h2 id="sold-title">It sold. It rises.</h2>
+    <p class="modal-sub" id="sold-sub"></p>
+    <label>Actual sale price <input id="s-price" type="number" min="1" step="1"></label>
+    <p class="form-error" id="sold-error" role="alert" hidden></p>
+    <div class="form-actions">
+      <button class="btn ember" id="btn-confirm-sold">Count it</button>
+      <button class="btn ghost" id="btn-cancel-sold">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <span>DEADSTOCK — dead stock, back to life.</span>
+  <span>Built with Kiro for Kiroween 2026.</span>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

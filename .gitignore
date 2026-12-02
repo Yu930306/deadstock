@@ -1,0 +1,10 @@
+# Deadstock .gitignore
+# IMPORTANT: do NOT ignore .kiro — Kiroween requires /.kiro at the repo root.
+# Only ignore OS/editor noise and local runtime state.
+
+.DS_Store
+Thumbs.db
+node_modules/
+*.log
+.vscode/
+.idea/
