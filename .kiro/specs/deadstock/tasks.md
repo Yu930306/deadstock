@@ -70,14 +70,14 @@
 
 ## 8. Verification checklist (manual, in browser)
 
-- [ ] 8.1 Fresh load seeds 8 items; dashboard figures match hand-computed
+- [x] 8.1 Fresh load seeds 8 items; dashboard figures match hand-computed
   totals
-- [ ] 8.2 Add item → appears as DEAD; invalid cost shows inline error
-- [ ] 8.3 Resurrect → listing generated, price follows the pricing rule;
+- [x] 8.2 Add item → appears as DEAD; invalid cost shows inline error
+- [x] 8.3 Resurrect → listing generated, price follows the pricing rule;
   edit copy → saved; mark sold → recovered revenue increases
 - [ ] 8.4 Bundles: at least one suggestion appears; accept → dashboard
   reflects it
-- [ ] 8.5 Reload page → state persists; export → import round-trips
+- [x] 8.5 Reload page → state persists; export → import round-trips
 - [ ] 8.6 Mobile 360px: no horizontal scroll, all buttons reachable
 - [ ] 8.7 No console errors on any view; no external network requests
 

@@ -78,11 +78,15 @@
     var risen = state.items.filter(function (i) { return i.status === 'RESURRECTED'; });
     var deadValue = dead.concat(listed).reduce(function (a, i) { return a + i.cost; }, 0);
     var recovered = risen.reduce(function (a, i) { return a + (i.soldPrice || 0); }, 0);
+    var acceptedBundles = state.bundles.filter(function (b) { return b.status === 'ACCEPTED'; });
+    var bundleValue = acceptedBundles.reduce(function (a, b) { return a + b.price; }, 0);
     return {
       deadUnits: dead.length + listed.length,
       deadValue: deadValue,
       risenCount: risen.length,
       recovered: recovered,
+      bundleCount: acceptedBundles.length,
+      bundleValue: bundleValue,
       currency: (state.items[0] && state.items[0].currency) || '¥'
     };
   }
@@ -93,7 +97,8 @@
       statHtml('Dead units', s.deadUnits, '') +
       statHtml('Dead value', money(s.deadValue, s.currency), '') +
       statHtml('Resurrected', s.risenCount, 'ember') +
-      statHtml('Recovered', money(s.recovered, s.currency), 'ember');
+      statHtml('Recovered', money(s.recovered, s.currency), 'ember') +
+      (s.bundleCount > 0 ? statHtml('Bundles', s.bundleCount, 'bundle') : '');
     function statHtml(label, value, cls) {
       return '<div class="stat"><div class="stat-label">' + label +
         '</div><div class="stat-value ' + cls + '">' + value + '</div></div>';
@@ -112,7 +117,8 @@
       kpi('Dead units', s.deadUnits, 'still in the ground') +
       kpi('Dead value', money(s.deadValue, s.currency), 'cost sunk in stock') +
       kpi('Resurrected', s.risenCount, 'brought back to life') +
-      kpi('Recovered', money(s.recovered, s.currency), 'revenue raised from the dead');
+      kpi('Recovered', money(s.recovered, s.currency), 'revenue raised from the dead') +
+      (s.bundleCount > 0 ? kpi('Bundles', s.bundleCount, money(s.bundleValue, s.currency) + ' value') : '');
     function kpi(label, value, sub) {
       return '<div class="kpi"><div class="kpi-label">' + label + '</div>' +
         '<div class="kpi-value">' + value + '</div><div class="kpi-sub">' + sub + '</div></div>';
@@ -175,7 +181,7 @@
       return '<article class="tomb' + cls + '">' +
         '<div class="tomb-name">' + esc(item.name) + '</div>' +
         '<div class="tomb-fabric">' + esc(fabricLabel) + ' · ' + esc(item.composition || '') + '</div>' +
-        '<div>' + stampFor(item) + '</div>' +
+        '<div>' + stampFor(item) + (item.bundleId ? '<span class="stamp bundle">📦 In bundle</span>' : '') + '</div>' +
         '<div class="tomb-meta"><span>Cost <b>' + money(item.cost, item.currency) + '</b></span>' +
         '<span>Age <b>' + item.ageDays + ' days</b></span><span>Size <b>' + esc(item.size) + '</b></span></div>' +
         listingHtml + epitaph +
@@ -201,7 +207,9 @@
   }
 
   function suggestBundles() {
-    var candidates = state.items.filter(function (i) { return i.status !== 'RESURRECTED'; });
+    var candidates = state.items.filter(function (i) { 
+      return i.status !== 'RESURRECTED' && !i.bundleId;
+    });
     var combos = [];
     for (var a = 0; a < candidates.length; a++) {
       for (var b = a + 1; b < candidates.length; b++) {
@@ -228,8 +236,8 @@
 
   function renderBundles() {
     var suggestions = suggestBundles();
-    if (state.items.filter(function (i) { return i.status !== 'RESURRECTED'; }).length < 2) {
-      $('bundle-suggestions').innerHTML = '<p class="empty">Bundles need at least 2 dead or listed items. Bury more stock first.</p>';
+    if (state.items.filter(function (i) { return i.status !== 'RESURRECTED' && !i.bundleId; }).length < 2) {
+      $('bundle-suggestions').innerHTML = '<p class="empty">Bundles need at least 2 dead or listed items that are not already bundled. Bury more stock first.</p>';
     } else if (suggestions.length === 0) {
       $('bundle-suggestions').innerHTML = '<p class="empty">No bundle found. Add more variety to the graveyard.</p>';
     } else {
@@ -331,6 +339,10 @@
       price: s.price,
       status: 'ACCEPTED'
     };
+    // Mark each item as belonging to this bundle
+    s.items.forEach(function (item) {
+      item.bundleId = bundle.id;
+    });
     state.bundles.push(bundle);
     saveState();
     renderAll();

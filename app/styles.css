@@ -64,6 +64,7 @@ code { background: var(--surface-2); padding: .1em .35em; border-radius: 4px; fo
 .stat .stat-label { color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; }
 .stat .stat-value { font-family: Georgia, serif; font-size: 1.45rem; margin-top: .15rem; }
 .stat .stat-value.ember { color: var(--ember); }
+.stat .stat-value.bundle { color: #7d69c1; }
 
 /* Tabs */
 .tabs {
@@ -126,6 +127,7 @@ select:focus, input:focus, textarea:focus { outline: 2px solid var(--ember-dim);
 .stamp.dead { color: var(--muted); }
 .stamp.listed { color: var(--ember); }
 .stamp.risen { color: var(--moss); }
+.stamp.bundle { color: #7d69c1; margin-left: .3rem; }
 .tomb .tomb-actions { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .8rem; justify-content: center; }
 .tomb .tomb-listing { font-size: .85rem; color: var(--muted); margin-top: .6rem; border-top: 1px dashed var(--line); padding-top: .5rem; }
 .tomb .tomb-listing b { color: var(--bone); }
